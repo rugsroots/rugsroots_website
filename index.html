@@ -130,7 +130,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
 .announce span{background:linear-gradient(100deg,#b8892f 0%,#f6e3a1 22%,#fff7d6 38%,#d4a83f 55%,#f6e3a1 75%,#b8892f 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#e8c766;animation:rrShine 4s linear infinite}
 @keyframes rrShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.announce span{animation:none}}
-@media (max-width:600px){.announce{font-size:.78rem;letter-spacing:.05em;padding:8px 8px;white-space:nowrap}}
+@media (max-width:600px){.announce{font-size:.7rem;letter-spacing:.04em;padding:8px 8px}}
 .site-head{position:sticky;top:0;z-index:20;background:rgba(243,242,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .head-in{max-width:var(--wrap);margin:0 auto;padding:14px 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
 .brand{font:500 1.75rem/1 var(--serif);text-decoration:none}
@@ -418,7 +418,7 @@ footer a:hover{text-decoration:underline}
 <body>
 
 <header class="site-head">
-<div class="announce" id="announce"><span>Black Friday Exclusive: 30% Off Site-Wide</span></div>
+<div class="announce" id="announce"><span>Holiday Sale: 30% Off Site-Wide Through Dec 10</span></div>
   <div class="head-in">
     <a class="brand" href="#top" id="brandName">Rugs &amp; Roots</a>
     <nav class="nav" aria-label="Main">
@@ -1555,6 +1555,10 @@ if (CONFIG.slidesEndpoint) setInterval(() => { if (!document.hidden) refresh(fal
   };
 
   (()=>{var c,d;(d=(c=window.SnipcartSettings).version)!=null||(c.version="3.0");var s,S;(S=(s=window.SnipcartSettings).timeoutDuration)!=null||(s.timeoutDuration=2750);var l,p;(p=(l=window.SnipcartSettings).domain)!=null||(l.domain="cdn.snipcart.com");var w,u;(u=(w=window.SnipcartSettings).protocol)!=null||(w.protocol="https");var f=window.SnipcartSettings.version.includes("v3.0.0-ci")||window.SnipcartSettings.version!="3.0"&&window.SnipcartSettings.version.localeCompare("3.4.0",void 0,{numeric:!0,sensitivity:"base"})===-1,m=["focus","mouseover","touchmove","scroll","keydown"];window.LoadSnipcart=o;document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r();function r(){window.SnipcartSettings.loadStrategy?window.SnipcartSettings.loadStrategy==="on-user-interaction"&&(m.forEach(t=>document.addEventListener(t,o)),setTimeout(o,window.SnipcartSettings.timeoutDuration)):o()}var a=!1;function o(){if(a)return;a=!0;let t=document.getElementsByTagName("head")[0],e=document.querySelector("#snipcart"),i=document.querySelector(`src[src^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][src$="snipcart.js"]`),n=document.querySelector(`link[href^="${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}"][href$="snipcart.css"]`);e||(e=document.createElement("div"),e.id="snipcart",e.setAttribute("hidden","true"),document.body.appendChild(e)),v(e),i||(i=document.createElement("script"),i.src=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.js`,i.async=!0,t.appendChild(i)),n||(n=document.createElement("link"),n.rel="stylesheet",n.type="text/css",n.href=`${window.SnipcartSettings.protocol}://${window.SnipcartSettings.domain}/themes/v${window.SnipcartSettings.version}/default/snipcart.css`,t.prepend(n)),m.forEach(g=>document.removeEventListener(g,o))}function v(t){!f||(t.dataset.apiKey=window.SnipcartSettings.publicApiKey,window.SnipcartSettings.addProductBehavior&&(t.dataset.configAddProductBehavior=window.SnipcartSettings.addProductBehavior),window.SnipcartSettings.modalStyle&&(t.dataset.configModalStyle=window.SnipcartSettings.modalStyle),window.SnipcartSettings.currency&&(t.dataset.currency=window.SnipcartSettings.currency),window.SnipcartSettings.templatesUrl&&(t.dataset.templatesUrl=window.SnipcartSettings.templatesUrl))}})();
+</script>
+<script>
+/* Holiday sale banner: hides itself after the sale ends (end of Dec 10, 2026, Pacific time). */
+(function(){ try { if (Date.now() >= new Date('2026-12-11T00:00:00-08:00').getTime()) { var a = document.getElementById('announce'); if (a) a.remove(); } } catch (e) {} })();
 </script>
 </body>
 </html>
