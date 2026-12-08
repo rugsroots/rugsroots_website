@@ -79,7 +79,7 @@ window.RR_ADS = { purchase: 'AW-18568504479/5q0uCNug_rsdEJ_Jk5ZF', inquiry: 'AW-
 })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Rugs & Roots","url":"https://rugsroots.com/","sameAs":["https://www.instagram.com/rugsroots"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Rugs & Roots","url":"https://rugsroots.com/","telephone":"+16575181700","contactPoint":{"@type":"ContactPoint","telephone":"+16575181700","contactType":"customer service","areaServed":"US","availableLanguage":"English"},"sameAs":["https://www.instagram.com/rugsroots"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,6 +390,11 @@ dialog.policy::backdrop{background:rgba(20,27,45,.58)}
 .contact-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .contact h2{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:16px}
 .contact p{color:var(--ink-2);max-width:42ch}
+.cs-box{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.cs-label{display:block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.cs-phone{font:600 1.5rem var(--serif);color:var(--ink);text-decoration:none}
+.cs-phone:hover{text-decoration:underline}
+.cs-box p{margin-top:8px;font-size:.92rem}
 .form{display:grid;gap:18px}
 .form label{display:grid;gap:6px;font-size:.92rem}
 .form input,.form textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:12px 14px}
@@ -520,6 +525,11 @@ footer a:hover{text-decoration:underline}
       <div>
         <h2>Ask about a rug</h2>
         <p>Tell us which rug you like, or the room you are planning for. We will reply with availability and details.</p>
+        <div class="cs-box">
+          <span class="cs-label">Customer Service</span>
+          <a class="cs-phone" href="tel:+16575181700">+1 (657) 518-1700</a>
+          <p>Give us a call with any questions about a rug, shipping or your order. Prefer to write? Use the form.</p>
+        </div>
       </div>
       <form class="form" id="contactForm">
         <label>Your name<input name="name" required autocomplete="name"></label>
@@ -539,6 +549,7 @@ footer a:hover{text-decoration:underline}
       <div>
         <a class="brand" href="#top" id="footBrand">Rugs &amp; Roots</a>
         <p>Fine wool and silk rugs.</p>
+        <p>Customer service<br><a href="tel:+16575181700">+1 (657) 518-1700</a></p>
         <a class="social" href="https://www.instagram.com/rugsroots" target="_blank" rel="noopener" aria-label="Rugs &amp; Roots on Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
           <span>@rugsroots</span>
