@@ -181,6 +181,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1}
 .hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:64px clamp(28px,6vw,96px)}
 .hero h1{font-size:clamp(2.7rem,5.4vw,5rem);line-height:1.02;letter-spacing:-.012em;max-width:13ch}
 .hero p{margin-top:24px;font-size:1.125rem;color:var(--ink-2);max-width:40ch}
+.hero p.hero-perks{margin-top:22px;font-size:.95rem;font-weight:600;color:var(--ink)}.hero-perks a{color:inherit}
 .hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 .hero-floor{background:var(--stone);display:grid;place-items:center;padding:48px 24px;overflow:hidden}
 .hero-rug{width:min(82%,460px);aspect-ratio:4/5;clip-path:inset(0 0 100% 0);animation:unroll 1.9s cubic-bezier(.3,.6,.2,1) .25s forwards}
@@ -350,6 +351,7 @@ dialog.detail::backdrop{background:rgba(20,27,45,.58)}
 .rows{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin-bottom:30px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.95rem}
 .rows dt{color:var(--ink-2)}
 .rows dd{margin:0}
+.detail-perks{margin:14px 0 0;font-size:.88rem;color:var(--ink-2)}
 .detail-actions{display:flex;flex-wrap:wrap;gap:12px}
 .detail-permalink{margin-top:10px;font-size:.84rem}
 .detail-permalink a{color:var(--ink-2)}
@@ -422,7 +424,7 @@ footer a:hover{text-decoration:underline}
 <body>
 
 <header class="site-head">
-<div class="announce" id="announce"><span>Holiday Sale: 30% Off Site-Wide Through Dec 10</span></div>
+<div class="announce" id="announce"><span id="announceText">Holiday Sale: 30% Off Site-Wide + Free Shipping &middot; Through Dec 10</span></div>
   <div class="head-in">
     <a class="brand" href="#top" id="brandName">Rugs &amp; Roots</a>
     <nav class="nav" aria-label="Main">
@@ -460,6 +462,7 @@ footer a:hover{text-decoration:underline}
         <a class="btn" href="#shop">Shop all rugs</a>
         <a class="link" href="#browse-material">Shop by material</a>
       </div>
+      <p class="hero-perks">Free shipping across the USA &middot; 14-day returns &middot; <a href="/store.html">Visit our La Jolla store</a></p>
     </div>
     <div class="hero-floor" id="heroFloor"><div class="hero-rug" id="heroRug"></div></div>
   </section>
@@ -481,7 +484,7 @@ footer a:hover{text-decoration:underline}
         <h2>The collection</h2>
         <p class="count" id="count" aria-live="polite"></p>
       </div>
-      <div class="demo-note" id="demoNote" hidden>Preview mode: these are sample rugs. Paste your Google Slides endpoint into <code>CONFIG.slidesEndpoint</code> to load your own collection.</div>
+      <div class="demo-note" id="demoNote" hidden></div>
 
       <div class="toolbar">
         <button type="button" class="btn ghost open-filters" id="openFilters">Filters</button>
@@ -558,6 +561,7 @@ footer a:hover{text-decoration:underline}
           <li><a href="#" id="aboutUsLink">About us</a></li>
           <li><a href="#contact">Contact us</a></li>
           <li><a href="#" id="returnPolicyLink">Return policy</a></li>
+          <li>Free shipping on every order</li>
         </ul>
       </div>
     </div>
@@ -605,7 +609,7 @@ footer a:hover{text-decoration:underline}
     <p>Please contact us before shipping a return so we can provide return instructions. Returns sent without prior authorization may not be accepted.</p>
 
     <h3>Return Shipping</h3>
-    <p>Return shipping costs are the responsibility of the customer. Original shipping, delivery, and handling charges, if applicable, are non-refundable.</p>
+    <p>Return shipping costs are the responsibility of the customer. Shipping to you is always free.</p>
     <p>We strongly recommend using a trackable and insured shipping service. Rugs &amp; Roots is not responsible for returns that are lost or damaged while being shipped back to us.</p>
 
     <h3>Refunds</h3>
@@ -1144,6 +1148,7 @@ function openDetail(id) {
         <div class="detail-actions">${cartButton(p)}${inquiryLinks(p)}
           <button type="button" class="heart" data-save="${esc(p.id)}" aria-pressed="${on}">${HEART}<span>${on ? 'Saved' : 'Save'}</span></button>
         </div>
+        <p class="detail-perks">Free shipping across the USA &middot; 14-day returns (<a href="#" data-policy>see policy</a>) &middot; <a href="/store.html">Visit our La Jolla store</a></p>
         <p class="detail-permalink"><a href="${esc(productPageUrl(p))}">View full page for this rug →</a></p>
       </div>
     </div>`;
@@ -1264,6 +1269,7 @@ async function load() {
 async function refresh(first) {
   try {
     const data = await load();
+    if (data.demo) { $('demoNote').textContent = 'Preview mode: sample rugs shown.'; }
     $('demoNote').hidden = !data.demo;
     if (data.hero && !heroFromCatalog) {
       heroFromCatalog = true; // only switch over once, so it doesn't rebuild/restart the carousel on every refresh
@@ -1364,6 +1370,7 @@ $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('de
 $('roomOffer').addEventListener('click', e => { if (e.target === $('roomOffer')) $('roomOffer').close(); });
 $('returnPolicy').addEventListener('click', e => { if (e.target === $('returnPolicy')) $('returnPolicy').close(); });
 $('returnPolicyLink').addEventListener('click', e => { e.preventDefault(); $('returnPolicy').showModal(); });
+document.addEventListener('click', e => { const l = e.target.closest && e.target.closest('[data-policy]'); if (l) { e.preventDefault(); $('returnPolicy').showModal(); } });
 $('aboutUs').addEventListener('click', e => { if (e.target === $('aboutUs')) $('aboutUs').close(); });
 $('aboutUsLink').addEventListener('click', e => { e.preventDefault(); $('aboutUs').showModal(); });
 
@@ -1571,7 +1578,7 @@ if (CONFIG.slidesEndpoint) setInterval(() => { if (!document.hidden) refresh(fal
 </script>
 <script>
 /* Holiday sale banner: hides itself after the sale ends (end of Dec 10, 2026, Pacific time). */
-(function(){ try { if (Date.now() >= new Date('2026-12-11T00:00:00-08:00').getTime()) { var a = document.getElementById('announce'); if (a) a.remove(); } } catch (e) {} })();
+(function(){ try { if (Date.now() >= new Date('2026-12-11T00:00:00-08:00').getTime()) { var t = document.getElementById('announceText'); if (t) t.textContent = 'Free Shipping Across the USA \u00b7 14-Day Returns'; } } catch (e) {} })();
 </script>
 </body>
 </html>
