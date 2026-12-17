@@ -1570,7 +1570,20 @@ function applyHero(photosIn, singleUrl) {
 
 applyHero(CONFIG.heroImages, CONFIG.heroImage);
 
-refresh(true);
+// Shareable filtered links, e.g. https://rugsroots.com/?material=silk  (or ?material=modern)
+let urlFilter = false;
+try {
+  const m = (new URLSearchParams(location.search).get('material') || '').toLowerCase();
+  const map = { silk: 'Silk', modern: 'Contemporary (modern)', contemporary: 'Contemporary (modern)' };
+  if (map[m]) { state.material.add(map[m]); urlFilter = true; }
+} catch (e) {}
+refresh(true).then(() => { if (urlFilter) scrollToShop(); });
+// Link that opens the personal styling help form: https://rugsroots.com/?styling=1 (or #styling)
+try {
+  if (new URLSearchParams(location.search).has('styling') || /^#styling/i.test(location.hash)) {
+    setTimeout(() => { const b = $('offerBtn'); if (b) b.click(); }, 400);
+  }
+} catch (e) {}
 if (CONFIG.slidesEndpoint) setInterval(() => { if (!document.hidden) refresh(false); }, Math.max(30, CONFIG.refreshSeconds) * 1000);
 </script>
 
